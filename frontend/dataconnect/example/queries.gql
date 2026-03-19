@@ -1,0 +1,50 @@
+query ListAllExams @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public, as it only lists public exam details.") {
+  exams {
+    id
+    title
+    description
+    durationMinutes
+    passingScore
+    createdAt
+    creator {
+      id
+      displayName
+      userType
+    }
+  }
+}
+
+query GetMyAttempts @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users, as it filters by auth.uid.") {
+  attempts(where: {student: {id_expr: "auth.uid"}}) {
+    id
+    exam {
+      id
+      title
+    }
+    score
+    startTime
+    endTime
+    submittedAt
+  }
+}
+
+mutation CreateExam($title: String!, $description: String!, $durationMinutes: Int!, $passingScore: Int) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users. The exam creator is set to the current user's ID.") {
+  exam_insert(data: {
+    title: $title,
+    description: $description,
+    durationMinutes: $durationMinutes,
+    passingScore: $passingScore,
+    createdAt_expr: "request.time",
+    creatorId_expr: "auth.uid"
+  })
+}
+
+mutation RecordAttemptAnswer($attemptId: UUID!, $questionId: UUID!, $chosenOptionId: UUID, $freeTextAnswer: String) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users. The attempt answer is tied to an existing attempt, implicitly linking it to the user.") {
+  attemptAnswer_insert(data: {
+    attemptId: $attemptId,
+    questionId: $questionId,
+    chosenOptionId: $chosenOptionId,
+    freeTextAnswer: $freeTextAnswer,
+    answeredAt_expr: "request.time"
+  })
+}

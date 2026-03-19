@@ -1,0 +1,62 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This operation is for seeding data and should only be run by authenticated users.") {
+  user1: user_insert(data: {
+    id: "550e8400-e29b-41d4-a716-446655440000",
+    displayName: "Alice Smith",
+    userType: "Student",
+    createdAt: "2023-01-15T10:00:00Z",
+    email: "alice.smith@example.com"
+  })
+  user2: user_insert(data: {
+    id: "550e8400-e29b-41d4-a716-446655440001",
+    displayName: "Bob Johnson",
+    userType: "Teacher",
+    createdAt: "2023-02-01T09:30:00Z",
+    email: "bob.johnson@example.com"
+  })
+  exam1: exam_insert(data: {
+    id: "6a0e8400-e29b-41d4-a716-446655440000",
+    title: "Introduction to Algebra",
+    description: "A basic algebra exam covering fundamental concepts.",
+    createdAt: "2023-03-01T14:00:00Z",
+    durationMinutes: 60,
+    passingScore: 70,
+    creatorId: "550e8400-e29b-41d4-a716-446655440001"
+  })
+  question1: question_insert(data: {
+    id: "7b0e8400-e29b-41d4-a716-446655440000",
+    questionText: "What is 2 + 2?",
+    correctAnswer: "4",
+    createdAt: "2023-03-01T14:10:00Z",
+    examId: "6a0e8400-e29b-41d4-a716-446655440000"
+  })
+  option1: questionOption_insert(data: {
+    id: "8c0e8400-e29b-41d4-a716-446655440000",
+    optionText: "3",
+    questionId: "7b0e8400-e29b-41d4-a716-446655440000"
+  })
+  option2: questionOption_insert(data: {
+    id: "8c0e8400-e29b-41d4-a716-446655440001",
+    optionText: "4",
+    questionId: "7b0e8400-e29b-41d4-a716-446655440000"
+  })
+  option3: questionOption_insert(data: {
+    id: "8c0e8400-e29b-41d4-a716-446655440002",
+    optionText: "5",
+    questionId: "7b0e8400-e29b-41d4-a716-446655440000"
+  })
+  attempt1: attempt_insert(data: {
+    id: "9d0e8400-e29b-41d4-a716-446655440000",
+    startTime: "2023-03-05T10:00:00Z",
+    endTime: "2023-03-05T10:30:00Z",
+    score: 85,
+    submittedAt: "2023-03-05T10:29:00Z",
+    studentId: "550e8400-e29b-41d4-a716-446655440000",
+    examId: "6a0e8400-e29b-41d4-a716-446655440000"
+  })
+  answer1: attemptAnswer_insert(data: {
+    answeredAt: "2023-03-05T10:15:00Z",
+    chosenOptionId: "8c0e8400-e29b-41d4-a716-446655440001",
+    attemptId: "9d0e8400-e29b-41d4-a716-446655440000",
+    questionId: "7b0e8400-e29b-41d4-a716-446655440000"
+  })
+}

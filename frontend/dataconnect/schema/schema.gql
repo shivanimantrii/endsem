@@ -1,0 +1,46 @@
+type User @table {
+  displayName: String!
+  userType: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type Exam @table {
+  title: String!
+  description: String!
+  createdAt: Timestamp!
+  durationMinutes: Int!
+  passingScore: Int
+  creator: User
+}
+
+type Question @table {
+  questionText: String!
+  correctAnswer: String!
+  createdAt: Timestamp!
+  explanation: String
+  exam: Exam
+}
+
+type QuestionOption @table {
+  optionText: String!
+  question: Question
+}
+
+type Attempt @table {
+  startTime: Timestamp!
+  endTime: Timestamp!
+  score: Int!
+  submittedAt: Timestamp
+  student: User
+  exam: Exam
+}
+
+type AttemptAnswer @table {
+  answeredAt: Timestamp!
+  chosenOption: QuestionOption
+  freeTextAnswer: String
+  attempt: Attempt
+  question: Question
+}
